@@ -1,0 +1,149 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope/index.css';
+@import '@fontsource-variable/cormorant-garamond/wght.css';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+
+@theme {
+  /* Palette */
+  --color-obsidian: #29211f;
+  --color-parchment: #eee7dc;
+  --color-bronze: #92745b;
+  --color-taupe: #a58c80;
+  --color-soft: #faf8f4;
+
+  /* Type */
+  --font-serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Manrope Variable', Manrope, system-ui, sans-serif;
+
+  --text-hero: clamp(3.1rem, 1.6rem + 5.2vw, 7rem);
+  --text-hero--line-height: 0.94;
+  --text-hero--letter-spacing: -0.025em;
+  --text-title: clamp(2.6rem, 1.7rem + 3.2vw, 5rem);
+  --text-title--line-height: 1;
+  --text-title--letter-spacing: -0.02em;
+  --text-heading: clamp(2.1rem, 1.6rem + 1.7vw, 3.4rem);
+  --text-heading--line-height: 1.05;
+  --text-heading--letter-spacing: -0.012em;
+  --text-subheading: clamp(1.55rem, 1.35rem + 0.7vw, 2.05rem);
+  --text-subheading--line-height: 1.15;
+  --text-label: 0.72rem;
+  --text-label--line-height: 1.5;
+  --text-label--letter-spacing: 0.15em;
+
+  /* Spacing */
+  --spacing-gutter: clamp(1.25rem, 4.4vw, 5rem);
+  --spacing-section: clamp(5.5rem, 3.5rem + 8vw, 12rem);
+
+  /* Motion */
+  --ease-drape: cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-parchment);
+    color: var(--color-obsidian);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-bronze);
+    color: var(--color-soft);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  [id] {
+    scroll-margin-top: 7rem;
+  }
+
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+}
+
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 105rem;
+  padding-inline: var(--spacing-gutter);
+}
+
+@utility label {
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* A text link whose underline is redrawn on hover. */
+@utility line-link {
+  display: inline-block;
+  padding-block: 0.6rem;
+  font-weight: 600;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.4rem) / 100% 1px no-repeat;
+  transition: background-size 450ms var(--ease-drape);
+
+  &:hover {
+    background-size: 35% 1px;
+  }
+}
+
+/* The room comparison on the About page: an invisible slider over the image. */
+@utility compare-range {
+  appearance: none;
+  background: transparent;
+  touch-action: pan-y;
+  cursor: ew-resize;
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 2px;
+    height: 100%;
+  }
+
+  &::-moz-range-thumb {
+    width: 2px;
+    height: 100%;
+    border: 0;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
